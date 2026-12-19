@@ -35,6 +35,7 @@ class TtsConfig:
     kokoro_voices: str = "models/kokoro/voices-v1.0.bin"
     kokoro_voice: str = "af_heart"
     kokoro_speed: float = 1.0
+    auto_download: bool = True
     edge_english_voice: str = "en-US-GuyNeural"
     edge_arabic_voice: str = "ar-EG-ShakirNeural"
     edge_timeout: int = 5
@@ -80,6 +81,11 @@ class TextToSpeech:
             return "kokoro-onnx is not installed (pip install kokoro-onnx)"
         model = os.path.abspath(self.cfg.kokoro_model)
         voices = os.path.abspath(self.cfg.kokoro_voices)
+        if self.cfg.auto_download and (not os.path.exists(model) or not os.path.exists(voices)):
+            from shared.model_downloader import ensure_kokoro_models
+            dl_err = ensure_kokoro_models(model, voices)
+            if dl_err:
+                return dl_err
         if not os.path.exists(model) or not os.path.exists(voices):
             return f"kokoro model files missing in {os.path.dirname(model)}"
         try:

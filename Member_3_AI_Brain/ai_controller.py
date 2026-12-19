@@ -85,6 +85,10 @@ class AIController:
     def warmup(self) -> bool:
         """Loads the model AND processes the system prompt now, so the first question is fast
         (Ollama caches the prompt prefix and reuses it on every following turn)."""
+        from shared.model_downloader import ensure_ollama_model
+        pull_err = ensure_ollama_model(self.cfg.base_url, self.cfg.model, http=self._http)
+        if pull_err:
+            log("AI", f"model check: {pull_err}")
         content, err = self._call_ollama("Hello", include_history=False)
         if content is None:
             log("AI", f"warm-up failed: {err}")

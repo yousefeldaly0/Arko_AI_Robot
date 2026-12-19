@@ -19,6 +19,7 @@ INMP441 Mic (ESP32-S3) ──► Member 2 (faster-whisper CUDA) ──► Member
 | Folder / File | Role |
 |---|---|
 | `main.py` | Main Python entry point (WiFi / USB / mock / text / selftest) |
+| `setup.bat` / `setup.py` | One-click first-time setup (creates `.venv`, installs packages, downloads all AI models) |
 | `Member_1_Main_Controller/` | State machine (`robot_controller.py`), WiFi TCP & USB Serial transport (`serial_manager.py`) |
 | `Member_2_Speech_Recognition/` | INMP441 & laptop audio capture (`audio_capture.py`), `faster-whisper` GPU STT (`speech_recognizer.py`) |
 | `Member_3_AI_Brain/` | Ollama client (`ai_controller.py`), JSON validation (`command_parser.py`), personality prompt (`personality_config.py`) |
@@ -31,22 +32,22 @@ INMP441 Mic (ESP32-S3) ──► Member 2 (faster-whisper CUDA) ──► Member
 
 ---
 
-## 1. Installation (Windows)
+## 1. Installation (Windows — Automatic First-Run Setup)
 
-1. **Python virtual environment (Python 3.11 recommended):**
-   ```powershell
-   python -m venv .venv
-   .\.venv\Scripts\pip.exe install -r requirements.txt
-   ```
-2. **Ollama (local AI brain):**
-   - Install from [ollama.com](https://ollama.com) and pull the default model:
-     ```powershell
-     ollama pull gemma3:4b
-     ```
-3. **Speech & TTS models (`models/`):**
-   - **Whisper STT:** `faster-whisper` downloads `large-v3-turbo` into `models/faster-whisper/` automatically on first run (runs on NVIDIA GPU via `cuda` / `int8_float16`, falls back to CPU if unavailable).
-   - **Kokoro TTS:** place `kokoro-v1.0.onnx` and `voices-v1.0.bin` in `models/kokoro/`.
-   - *(Optional)* **Piper offline fallback:** `piper/piper.exe` + `.onnx`/`.onnx.json` files in `voices/`.
+Prerequisites: install **Python 3.11+** ([python.org](https://www.python.org/downloads/), check *"Add Python to PATH"*) and **Ollama** ([ollama.com](https://ollama.com)).
+
+Then double-click **`setup.bat`** (or run it in PowerShell):
+```powershell
+.\setup.bat
+```
+
+`setup.bat` automatically:
+1. Creates `.venv` and installs all Python + CUDA packages from `requirements.txt`
+2. Downloads **Kokoro-ONNX TTS** (`models/kokoro/kokoro-v1.0.onnx` & `voices-v1.0.bin`)
+3. Downloads **Whisper `large-v3-turbo`** (`models/faster-whisper/`)
+4. Pulls **Ollama `gemma3:4b`** (if Ollama is running)
+
+*(Even if you skip `setup.bat` and run `main.py` directly inside `.venv`, Kokoro TTS, Whisper STT, and Ollama `gemma3:4b` all auto-download on first run!)*
 
 ---
 
