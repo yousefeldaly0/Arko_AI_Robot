@@ -1,0 +1,11 @@
+faster-whisper>=1.1.0
+numpy
+requests
+pyserial
+sounddevice
+soundfile
+edge-tts
+kokoro-onnx
+# CUDA 12 libraries for faster-whisper on the NVIDIA GPU (no CUDA Toolkit / Visual Studio needed)
+nvidia-cublas-cu12
+nvidia-cudnn-cu12==9.*

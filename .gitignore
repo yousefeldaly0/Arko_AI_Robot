@@ -1,0 +1,28 @@
+# Python virtual environment & bytecode
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Large local AI / TTS models & binaries (downloaded separately; see README.md)
+models/
+voices/
+piper/
+
+# Compiled binaries & IDE/build artifacts
+*.exe
+build/
+build_vulkan/
+.vs/
+.vscode/
+
+# Local-only scripts & duplicate files
+start_voicetut.bat
+/Arko_Movement.ino
+
+# Temporary audio, logs & OS files
+*.wav
+*.mp3
+*.log
+.DS_Store
+Thumbs.db
