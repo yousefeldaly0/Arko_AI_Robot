@@ -139,3 +139,9 @@ Both boards accept newline-terminated (`\n`) text commands over **WiFi TCP** (`8
 ```powershell
 .\.venv\Scripts\python.exe -m unittest discover -s tests -t . -v
 ```
+
+---
+
+## 6. License
+
+This project is licensed under the [MIT License](LICENSE).
